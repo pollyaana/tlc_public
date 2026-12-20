@@ -1,0 +1,2 @@
+/usr/bin/ar qc libtlc.a CMakeFiles/tlc.dir/src/tropical.cpp.o CMakeFiles/tlc.dir/src/solver.cpp.o
+/usr/bin/ranlib libtlc.a

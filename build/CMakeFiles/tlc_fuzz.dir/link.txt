@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/tlc_fuzz.dir/fuzz/fuzz_tlc.cpp.o -o tlc_fuzz  libtlc.a 

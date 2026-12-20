@@ -1,0 +1,1 @@
+/usr/bin/c++ -g -fsanitize=address,undefined CMakeFiles/tlc_tests.dir/tests/test_main.cpp.o -o tlc_tests  libtlc.a 

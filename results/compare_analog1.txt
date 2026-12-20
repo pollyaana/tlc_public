@@ -1,0 +1,102 @@
+[belton_gear_1]
+ahp   OK        tlc=[0.9606, 1.0, 0.1685]  analog1=[0.9606, 1.0, 0.1685]
+gm    OK        tlc=[0.9615, 1.0, 0.2311]  analog1=[0.9615, 1.0, 0.2311]
+x_best   analog1 [1.0, 1.0, 0.1111]: same vector as tlc
+x_best   sizes: tlc=1 analog1=1
+x_worst  analog1 [1.0, 1.0, 1.0]: same vector as tlc
+x_worst  sizes: tlc=1 analog1=1
+
+result: OK  (расхождений: 0)
+[belton_gear_2]
+ahp   OK        tlc=[1.0, 0.7905, 0.1554, 0.7905]  analog1=[1.0, 0.7905, 0.1554, 0.7905]
+gm    OK        tlc=[0.9615, 1.0, 0.2311, 1.0]  analog1=[0.9615, 1.0, 0.2311, 1.0]
+x_best   analog1 [1.0, 1.0, 0.1111, 1.0]: same vector as tlc
+x_best   sizes: tlc=1 analog1=1
+x_worst  analog1 [1.0, 1.0, 1.0, 1.0]: same vector as tlc
+x_worst  sizes: tlc=1 analog1=1
+
+result: OK  (расхождений: 0)
+[city_saaty2004]
+ahp   OK        tlc=[0.5948, 0.7134, 1.0, 0.2881]  analog1=[0.5948, 0.7134, 1.0, 0.2881]
+gm    OK        tlc=[0.8505, 0.7429, 1.0, 0.3232]  analog1=[0.8505, 0.7429, 1.0, 0.3232]
+x_best   analog1 [1.0, 0.375, 0.5464, 0.116]: same vector as tlc
+x_best   sizes: tlc=4 analog1=1
+x_worst  analog1 [1.0, 0.866, 1.0, 0.75]: in span of tlc set
+x_worst  sizes: tlc=3 analog1=1
+
+result: OK  (расхождений: 0)
+[ijar2024_sec7]
+ahp   OK        tlc=[1.0, 0.6087, 0.3917, 0.3108]  analog1=[1.0, 0.6087, 0.3917, 0.3108]
+gm    OK        tlc=[1.0, 0.6164, 0.3744, 0.3037]  analog1=[1.0, 0.6164, 0.3744, 0.3037]
+x_best   analog1 [1.0, 0.4807, 0.3333, 0.3467]: same vector as tlc
+x_best   sizes: tlc=1 analog1=1
+x_worst  analog1 [1.0, 0.9615, 0.6667, 0.6934]: same vector as tlc
+x_worst  sizes: tlc=1 analog1=1
+
+result: OK  (расхождений: 0)
+[job_saaty1977]
+ahp   OK        tlc=[1.0, 0.9151, 0.6872]  analog1=[1.0, 0.9151, 0.6872]
+gm    OK        tlc=[0.9212, 1.0, 0.5373]  analog1=[0.9212, 1.0, 0.5373]
+x_best   analog1 [1.0, 0.5752, 0.719]: same vector as tlc
+x_best   sizes: tlc=1 analog1=1
+x_worst  analog1 [1.0, 0.9245, 0.719]: same vector as tlc
+x_worst  sizes: tlc=2 analog1=1
+
+result: OK  (расхождений: 0)
+[school_krivulin2026]
+ahp   OK        tlc=[0.9705, 1.0, 0.6715]  analog1=[0.9705, 1.0, 0.6715]
+gm    OK        tlc=[1.0, 0.9007, 0.8094]  analog1=[1.0, 0.9007, 0.8094]
+x_best   analog1 [1.0, 0.9292, 0.6194]: same vector as tlc
+x_best   sizes: tlc=2 analog1=1
+x_worst  analog1 [1.0, 0.8787, 1.0]: same vector as tlc
+x_worst  sizes: tlc=3 analog1=1
+
+result: OK  (расхождений: 0)
+[sheshukov_ex1]
+ahp   OK        tlc=[0.533, 1.0, 0.3116]  analog1=[0.533, 1.0, 0.3116]
+gm    OK        tlc=[0.5817, 1.0, 0.2306]  analog1=[0.5817, 1.0, 0.2306]
+x_best   analog1 [0.4472, 1.0, 0.2]: same vector as tlc
+x_best   sizes: tlc=1 analog1=1
+x_worst  analog1 [0.7143, 1.0, 0.3194]: same vector as tlc
+x_worst  sizes: tlc=1 analog1=1
+
+result: OK  (расхождений: 0)
+[sheshukov_ex3]
+ahp   OK        tlc=[1.0, 0.4335, 0.6946]  analog1=[1.0, 0.4335, 0.6946]
+gm    OK        tlc=[1.0, 0.78, 0.5874]  analog1=[1.0, 0.78, 0.5874]
+x_best   analog1 [0.8562, 0.7778, 1.0]: same vector as tlc
+x_best   analog1 [0.7778, 1.0, 0.9084]: same vector as tlc
+x_best   sizes: tlc=2 analog1=2
+x_worst  analog1 [0.8562, 1.0, 1.0]: same vector as tlc
+x_worst  sizes: tlc=2 analog1=1
+
+result: OK  (расхождений: 0)
+[task1_saaty_hu_p124]
+ahp   OK        tlc=[0.9475, 0.9715, 0.9912, 1.0]  analog1=[0.9475, 0.9715, 0.9912, 1.0]
+gm    OK        tlc=[0.7617, 0.7564, 1.0, 0.998]  analog1=[0.7617, 0.7564, 1.0, 0.998]
+x_best   analog1 [0.5774, 0.5, 1.0, 0.6495]: same vector as tlc
+x_best   analog1 [0.5774, 0.5, 0.866, 1.0]: same vector as tlc
+x_best   sizes: tlc=2 analog1=2
+x_worst  analog1 [1.0, 0.8909, 1.0, 1.0]: same vector as tlc
+x_worst  sizes: tlc=2 analog1=1
+
+result: OK  (расхождений: 0)
+[task2_saaty_hu_p122]
+ahp   OK        tlc=[0.7172, 1.0, 0.5268, 0.739]  analog1=[0.7172, 1.0, 0.5268, 0.739]
+gm    OK        tlc=[0.5591, 1.0, 0.5376, 0.5552]  analog1=[0.5591, 1.0, 0.5376, 0.5552]
+x_best   analog1 [0.5774, 1.0, 0.5774, 0.5]: same vector as tlc
+x_best   analog1 [0.5774, 0.866, 1.0, 0.5]: same vector as tlc
+x_best   sizes: tlc=2 analog1=2
+x_worst  analog1 [1.0, 1.0, 1.0, 0.8909]: same vector as tlc
+x_worst  sizes: tlc=2 analog1=1
+
+result: OK  (расхождений: 0)
+[vacation_saaty1977]
+ahp   OK        tlc=[1.0, 0.7918, 0.8758, 0.8196]  analog1=[1.0, 0.7918, 0.8758, 0.8196]
+gm    OK        tlc=[1.0, 0.8193, 0.8498, 0.8361]  analog1=[1.0, 0.8193, 0.8498, 0.8361]
+x_best   analog1 [0.75, 0.6933, 0.6933, 1.0]: same vector as tlc
+x_best   sizes: tlc=2 analog1=1
+x_worst  analog1 [1.0, 0.9244, 0.9244, 1.0]: same vector as tlc
+x_worst  sizes: tlc=1 analog1=1
+
+result: OK  (расхождений: 0)

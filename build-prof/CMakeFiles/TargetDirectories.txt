@@ -1,0 +1,11 @@
+/mnt/c/Users/Полина/мпр/tlc/build-prof/CMakeFiles/tlc.dir
+/mnt/c/Users/Полина/мпр/tlc/build-prof/CMakeFiles/tlc_cli.dir
+/mnt/c/Users/Полина/мпр/tlc/build-prof/CMakeFiles/tlc_tests.dir
+/mnt/c/Users/Полина/мпр/tlc/build-prof/CMakeFiles/tlc_fuzz.dir
+/mnt/c/Users/Полина/мпр/tlc/build-prof/CMakeFiles/bench_kernels.dir
+/mnt/c/Users/Полина/мпр/tlc/build-prof/CMakeFiles/analog1_cli.dir
+/mnt/c/Users/Полина/мпр/tlc/build-prof/CMakeFiles/analog2_cli.dir
+/mnt/c/Users/Полина/мпр/tlc/build-prof/CMakeFiles/analog3_cli.dir
+/mnt/c/Users/Полина/мпр/tlc/build-prof/CMakeFiles/test.dir
+/mnt/c/Users/Полина/мпр/tlc/build-prof/CMakeFiles/edit_cache.dir
+/mnt/c/Users/Полина/мпр/tlc/build-prof/CMakeFiles/rebuild_cache.dir

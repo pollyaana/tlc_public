@@ -1,0 +1,8 @@
+method sheshukov
+lambda 1
+w_best 1 1 1
+w_worst 1 1 1
+mu 9
+nu 9
+x_best 1 1 0.111111111111 1
+x_worst 1 1 1 1

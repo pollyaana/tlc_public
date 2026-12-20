@@ -1,0 +1,5 @@
+method glushkov_original
+w_best 0.333333333333 1
+w_worst 0.333333333333 1
+x_best 0.4472135955 1 0.2
+x_worst 0.714285714286 1 0.3194382825

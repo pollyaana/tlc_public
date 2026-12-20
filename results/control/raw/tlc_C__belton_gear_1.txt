@@ -1,0 +1,31 @@
+ahp 0.960573476703 1 0.168458781362
+gm 0.961499713538 1 0.231120424784
+method kio2020
+lambda 1
+w_best 1 1 1
+w_worst 1 1 1
+mu 9
+nu 9
+x_best 1 1 0.111111111111
+x_worst 1 1 1
+method lca2026
+lambda 1
+w_best 1 1 1
+w_worst 1 1 1
+mu 9
+nu 9
+x_best 1 1 0.111111111111
+x_worst 1 1 1
+method mo
+theta 9
+x_best 1 1 0.111111111111
+x_worst 1 1 1
+method lo
+theta 1
+x_best 0.111111111111 1 0.111111111111
+x_worst 0.111111111111 1 0.111111111111
+method lmo
+theta 9
+theta 1.125
+x_best 1 1 0.111111111111
+x_worst 1 1 0.125

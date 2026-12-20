@@ -1,0 +1,3 @@
+[ OK ] cache: same results, fewer stars
+16922 checks, 0 failed
+50000 iterations, 0 failures

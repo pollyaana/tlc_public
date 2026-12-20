@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/bench_kernels.dir/bench/bench_kernels.cpp.o CMakeFiles/bench_kernels.dir/src/tropical.cpp.o -o bench_kernels 

@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/tlc_cli.dir/apps/tlc_cli.cpp.o -o tlc  libtlc.a 

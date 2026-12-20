@@ -1,0 +1,53 @@
+Computing spectrail radius: lambda = 1
+Computing (1/lambda * C)^*
+(1/lambda * C)^* = 
+[1, 1/3]
+ [3, 1]
+
+Computing delta: 
+delta = 3, delta^-1 = 1/3
+
+Computing the worst differentiating weight vector
+Linearly independent w1 = 
+[1/3]
+ [1]
+
+Worst differentiating weight vector = 
+[1/3]
+ [1]
+
+D1 = [1, 1, 5]
+ [3, 1, 7]
+ [1, 1/3, 1]
+nu_1 = sqrt(5)
+
+Worst differentiating vector of alternatives
+x1 = 
+[5/7]
+ [1]
+ [1/7*sqrt(5)]
+
+
+Computing the best differenting weight vector
+P = 
+[1/3]
+ [1]
+
+Computing w_2
+
+Linearly independent w2 = 
+[1/3]
+ [1]
+w2 = [1/3]
+ [1]
+
+Computing the best differentiating vector of alternatives
+D2 = [1, 1, 5]
+ [3, 1, 7]
+ [1, 1/3, 1]
+nu_2 = sqrt(5)
+
+Best differentiating vector of alternatives
+x2 = [1/5*sqrt(5)]
+ [1]
+ [1/5]

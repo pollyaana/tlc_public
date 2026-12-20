@@ -1,0 +1,342 @@
+== 1. build
+gmake[3]: Warning: File 'CMakeFiles/tlc_fuzz.dir/compiler_depend.make' has modification time 0.99 s in the future
+gmake[3]: warning:  Clock skew detected.  Your build may be incomplete.
+== 2. unit tests (ASan+UBSan)
+[ OK ] parser
+[ OK ] primitives
+[ OK ] task1 (§4.1)
+[ OK ] task2 (§4.2)
+[ OK ] job (§5.1)
+[ OK ] city (§5.2)
+[ OK ] belton-gear (§6)
+[ OK ] fast == naive
+[ OK ] invalid input
+[ OK ] M2 school (arXiv 2026)
+[ OK ] M2 vs M1 on KIO tasks
+[ OK ] M3 IJAR §7 (bounds)
+[ OK ] M3 IJAR §8 vacation
+[ OK ] theta: Karp == Theorem 3
+[ OK ] Sheshukov VKR examples
+[ OK ] cache: same results, fewer stars
+16922 checks, 0 failed
+== 3. fuzzing (ASan+UBSan), 50000 iterations
+50000 iterations, 0 failures
+== 4. control examples (paper, §4-6)
+warning: C is missing: criteria are treated as equally important (C = 11^T)
+-- analog 1 (igglushkov/decision-models) vs tlc
+[belton_gear_1]
+ahp   OK        tlc=[0.9606, 1.0, 0.1685]  analog1=[0.9606, 1.0, 0.1685]
+gm    OK        tlc=[0.9615, 1.0, 0.2311]  analog1=[0.9615, 1.0, 0.2311]
+x_best   analog1 [1.0, 1.0, 0.1111]: same vector as tlc
+x_best   sizes: tlc=1 analog1=1
+x_worst  analog1 [1.0, 1.0, 1.0]: same vector as tlc
+x_worst  sizes: tlc=1 analog1=1
+
+result: OK  (расхождений: 0)
+[belton_gear_2]
+ahp   OK        tlc=[1.0, 0.7905, 0.1554, 0.7905]  analog1=[1.0, 0.7905, 0.1554, 0.7905]
+gm    OK        tlc=[0.9615, 1.0, 0.2311, 1.0]  analog1=[0.9615, 1.0, 0.2311, 1.0]
+x_best   analog1 [1.0, 1.0, 0.1111, 1.0]: same vector as tlc
+x_best   sizes: tlc=1 analog1=1
+x_worst  analog1 [1.0, 1.0, 1.0, 1.0]: same vector as tlc
+x_worst  sizes: tlc=1 analog1=1
+
+result: OK  (расхождений: 0)
+[city_saaty2004]
+ahp   OK        tlc=[0.5948, 0.7134, 1.0, 0.2881]  analog1=[0.5948, 0.7134, 1.0, 0.2881]
+gm    OK        tlc=[0.8505, 0.7429, 1.0, 0.3232]  analog1=[0.8505, 0.7429, 1.0, 0.3232]
+x_best   analog1 [1.0, 0.375, 0.5464, 0.116]: same vector as tlc
+x_best   sizes: tlc=4 analog1=1
+x_worst  analog1 [1.0, 0.866, 1.0, 0.75]: in span of tlc set
+x_worst  sizes: tlc=3 analog1=1
+
+result: OK  (расхождений: 0)
+warning: C is missing: criteria are treated as equally important (C = 11^T)
+[ijar2024_sec7]
+ahp   OK        tlc=[1.0, 0.6087, 0.3917, 0.3108]  analog1=[1.0, 0.6087, 0.3917, 0.3108]
+gm    OK        tlc=[1.0, 0.6164, 0.3744, 0.3037]  analog1=[1.0, 0.6164, 0.3744, 0.3037]
+x_best   analog1 [1.0, 0.4807, 0.3333, 0.3467]: same vector as tlc
+x_best   sizes: tlc=1 analog1=1
+x_worst  analog1 [1.0, 0.9615, 0.6667, 0.6934]: same vector as tlc
+x_worst  sizes: tlc=1 analog1=1
+
+result: OK  (расхождений: 0)
+[job_saaty1977]
+ahp   OK        tlc=[1.0, 0.9151, 0.6872]  analog1=[1.0, 0.9151, 0.6872]
+gm    OK        tlc=[0.9212, 1.0, 0.5373]  analog1=[0.9212, 1.0, 0.5373]
+x_best   analog1 [1.0, 0.5752, 0.719]: same vector as tlc
+x_best   sizes: tlc=1 analog1=1
+x_worst  analog1 [1.0, 0.9245, 0.719]: same vector as tlc
+x_worst  sizes: tlc=2 analog1=1
+
+result: OK  (расхождений: 0)
+[school_krivulin2026]
+ahp   OK        tlc=[0.9705, 1.0, 0.6715]  analog1=[0.9705, 1.0, 0.6715]
+gm    OK        tlc=[1.0, 0.9007, 0.8094]  analog1=[1.0, 0.9007, 0.8094]
+x_best   analog1 [1.0, 0.9292, 0.6194]: same vector as tlc
+x_best   sizes: tlc=2 analog1=1
+x_worst  analog1 [1.0, 0.8787, 1.0]: same vector as tlc
+x_worst  sizes: tlc=3 analog1=1
+
+result: OK  (расхождений: 0)
+[sheshukov_ex1]
+ahp   OK        tlc=[0.533, 1.0, 0.3116]  analog1=[0.533, 1.0, 0.3116]
+gm    OK        tlc=[0.5817, 1.0, 0.2306]  analog1=[0.5817, 1.0, 0.2306]
+x_best   analog1 [0.4472, 1.0, 0.2]: same vector as tlc
+x_best   sizes: tlc=1 analog1=1
+x_worst  analog1 [0.7143, 1.0, 0.3194]: same vector as tlc
+x_worst  sizes: tlc=1 analog1=1
+
+result: OK  (расхождений: 0)
+[sheshukov_ex3]
+ahp   OK        tlc=[1.0, 0.4335, 0.6946]  analog1=[1.0, 0.4335, 0.6946]
+gm    OK        tlc=[1.0, 0.78, 0.5874]  analog1=[1.0, 0.78, 0.5874]
+x_best   analog1 [0.8562, 0.7778, 1.0]: same vector as tlc
+x_best   analog1 [0.7778, 1.0, 0.9084]: same vector as tlc
+x_best   sizes: tlc=2 analog1=2
+x_worst  analog1 [0.8562, 1.0, 1.0]: same vector as tlc
+x_worst  sizes: tlc=2 analog1=1
+
+result: OK  (расхождений: 0)
+[task1_saaty_hu_p124]
+ahp   OK        tlc=[0.9475, 0.9715, 0.9912, 1.0]  analog1=[0.9475, 0.9715, 0.9912, 1.0]
+gm    OK        tlc=[0.7617, 0.7564, 1.0, 0.998]  analog1=[0.7617, 0.7564, 1.0, 0.998]
+x_best   analog1 [0.5774, 0.5, 1.0, 0.6495]: same vector as tlc
+x_best   analog1 [0.5774, 0.5, 0.866, 1.0]: same vector as tlc
+x_best   sizes: tlc=2 analog1=2
+x_worst  analog1 [1.0, 0.8909, 1.0, 1.0]: same vector as tlc
+x_worst  sizes: tlc=2 analog1=1
+
+result: OK  (расхождений: 0)
+[task2_saaty_hu_p122]
+ahp   OK        tlc=[0.7172, 1.0, 0.5268, 0.739]  analog1=[0.7172, 1.0, 0.5268, 0.739]
+gm    OK        tlc=[0.5591, 1.0, 0.5376, 0.5552]  analog1=[0.5591, 1.0, 0.5376, 0.5552]
+x_best   analog1 [0.5774, 1.0, 0.5774, 0.5]: same vector as tlc
+x_best   analog1 [0.5774, 0.866, 1.0, 0.5]: same vector as tlc
+x_best   sizes: tlc=2 analog1=2
+x_worst  analog1 [1.0, 1.0, 1.0, 0.8909]: same vector as tlc
+x_worst  sizes: tlc=2 analog1=1
+
+result: OK  (расхождений: 0)
+[vacation_saaty1977]
+ahp   OK        tlc=[1.0, 0.7918, 0.8758, 0.8196]  analog1=[1.0, 0.7918, 0.8758, 0.8196]
+gm    OK        tlc=[1.0, 0.8193, 0.8498, 0.8361]  analog1=[1.0, 0.8193, 0.8498, 0.8361]
+x_best   analog1 [0.75, 0.6933, 0.6933, 1.0]: same vector as tlc
+x_best   sizes: tlc=2 analog1=1
+x_worst  analog1 [1.0, 0.9244, 0.9244, 1.0]: same vector as tlc
+x_worst  sizes: tlc=1 analog1=1
+
+result: OK  (расхождений: 0)
+warning: C is missing: criteria are treated as equally important (C = 11^T)
+-- analog 2 (MaxAlgebra) vs tlc: lambda and Kleene star
+[belton_gear_1][StructA] C    lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[belton_gear_1][StructA] A1   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[belton_gear_1][StructA] A2   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[belton_gear_1][StructA] A3   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[belton_gear_1][StructB] C    lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[belton_gear_1][StructB] A1   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[belton_gear_1][StructB] A2   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[belton_gear_1][StructB] A3   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[belton_gear_2][StructA] C    lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[belton_gear_2][StructA] A1   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[belton_gear_2][StructA] A2   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[belton_gear_2][StructA] A3   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[belton_gear_2][StructB] C    lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[belton_gear_2][StructB] A1   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[belton_gear_2][StructB] A2   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[belton_gear_2][StructB] A3   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[city_saaty2004][StructA] C    lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[city_saaty2004][StructA] A1   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[city_saaty2004][StructA] A2   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[city_saaty2004][StructA] A3   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[city_saaty2004][StructA] A4   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[city_saaty2004][StructA] A5   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[city_saaty2004][StructB] C    lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[city_saaty2004][StructB] A1   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[city_saaty2004][StructB] A2   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[city_saaty2004][StructB] A3   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[city_saaty2004][StructB] A4   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[city_saaty2004][StructB] A5   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[ijar2024_sec7][StructA] C    lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[ijar2024_sec7][StructA] A1   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[ijar2024_sec7][StructA] A2   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[ijar2024_sec7][StructA] A3   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[ijar2024_sec7][StructA] A4   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[ijar2024_sec7][StructB] C    lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[ijar2024_sec7][StructB] A1   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[ijar2024_sec7][StructB] A2   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[ijar2024_sec7][StructB] A3   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[ijar2024_sec7][StructB] A4   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[job_saaty1977][StructA] C    lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[job_saaty1977][StructA] A1   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[job_saaty1977][StructA] A2   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[job_saaty1977][StructA] A3   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[job_saaty1977][StructA] A4   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[job_saaty1977][StructA] A5   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[job_saaty1977][StructA] A6   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[job_saaty1977][StructB] C    lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[job_saaty1977][StructB] A1   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[job_saaty1977][StructB] A2   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[job_saaty1977][StructB] A3   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[job_saaty1977][StructB] A4   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[job_saaty1977][StructB] A5   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[job_saaty1977][StructB] A6   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[school_krivulin2026][StructA] C    lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[school_krivulin2026][StructA] A1   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[school_krivulin2026][StructA] A2   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[school_krivulin2026][StructA] A3   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[school_krivulin2026][StructA] A4   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[school_krivulin2026][StructA] A5   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[school_krivulin2026][StructA] A6   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[school_krivulin2026][StructB] C    lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[school_krivulin2026][StructB] A1   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[school_krivulin2026][StructB] A2   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[school_krivulin2026][StructB] A3   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[school_krivulin2026][StructB] A4   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[school_krivulin2026][StructB] A5   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[school_krivulin2026][StructB] A6   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[sheshukov_ex1][StructA] C    lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[sheshukov_ex1][StructA] A1   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[sheshukov_ex1][StructA] A2   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[sheshukov_ex1][StructB] C    lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[sheshukov_ex1][StructB] A1   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[sheshukov_ex1][StructB] A2   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[sheshukov_ex3][StructA] C    lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[sheshukov_ex3][StructA] A1   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[sheshukov_ex3][StructA] A2   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[sheshukov_ex3][StructA] A3   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[sheshukov_ex3][StructA] A4   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[sheshukov_ex3][StructA] A5   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[sheshukov_ex3][StructA] A6   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[sheshukov_ex3][StructB] C    lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[sheshukov_ex3][StructB] A1   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[sheshukov_ex3][StructB] A2   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[sheshukov_ex3][StructB] A3   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[sheshukov_ex3][StructB] A4   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[sheshukov_ex3][StructB] A5   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[sheshukov_ex3][StructB] A6   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[task1_saaty_hu_p124][StructA] C    lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[task1_saaty_hu_p124][StructA] A1   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[task1_saaty_hu_p124][StructA] A2   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[task1_saaty_hu_p124][StructA] A3   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[task1_saaty_hu_p124][StructA] A4   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[task1_saaty_hu_p124][StructB] C    lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[task1_saaty_hu_p124][StructB] A1   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[task1_saaty_hu_p124][StructB] A2   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[task1_saaty_hu_p124][StructB] A3   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[task1_saaty_hu_p124][StructB] A4   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[task2_saaty_hu_p122][StructA] C    lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[task2_saaty_hu_p122][StructA] A1   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[task2_saaty_hu_p122][StructA] A2   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[task2_saaty_hu_p122][StructA] A3   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[task2_saaty_hu_p122][StructA] A4   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[task2_saaty_hu_p122][StructB] C    lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[task2_saaty_hu_p122][StructB] A1   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[task2_saaty_hu_p122][StructB] A2   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[task2_saaty_hu_p122][StructB] A3   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[task2_saaty_hu_p122][StructB] A4   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[vacation_saaty1977][StructA] C    lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[vacation_saaty1977][StructA] A1   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[vacation_saaty1977][StructA] A2   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[vacation_saaty1977][StructA] A3   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[vacation_saaty1977][StructA] A4   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[vacation_saaty1977][StructA] A5   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[vacation_saaty1977][StructB] C    lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[vacation_saaty1977][StructB] A1   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[vacation_saaty1977][StructB] A2   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[vacation_saaty1977][StructB] A3   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[vacation_saaty1977][StructB] A4   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+[vacation_saaty1977][StructB] A5   lambda_rel_diff=0.00e+00 star_max_rel_diff=0.00e+00 OK
+== 4b. Python (tlcpy), publicPC tests, control examples for all implementations
+83 passed in 3.38s
+592 passed in 223.39s (0:03:43)
+tlc (C++)                        OK:61
+tlcpy (Python)                   OK:61
+Глушков (перенос, испр.)         OK:18  ⊂:5
+Глушков (перенос, ориг.)         OK:14  НЕТ:2  ⊂:7
+Шешуков (перенос)                OK:22  ⊂:7
+publicPC (испр.)                 OK:6  ⊂:7
+publicPC (ориг.)                 OK:6  ⊂:7
+Глушков C++ (прогон, v2)         OK:12  ⊂:3
+Ткаченко C++ (прогон, ядра)      OK:7
+-- analog 3 (Sheshukov, GiNaC): raw output for manual comparison
+== 5. benchmark: kernels (λ + Kleene star)
+n,m,impl,median_ms,min_ms,peak_heap_bytes,allocs,lambda,lambda_rel_err,star_max_rel_diff,finite
+10,100,analog2_naive,0.009159,0.009148,3232,32,9.38394,9.14138e-17,7.77156e-16,1
+10,100,tlc_fast,0.002017,0.001997,1696,5,9.38394,9.78839e-17,0,1
+20,100,analog2_naive,0.111628,0.111132,12832,62,26.3519,2.32508e-16,5.6576e-15,1
+20,100,tlc_fast,0.011662,0.011567,6576,5,26.3519,7.11217e-16,0,1
+40,100,analog2_naive,1.67281,1.51453,51232,122,35.0531,2.45364e-16,1.2805e-14,1
+40,100,tlc_fast,0.086476,0.086117,25936,5,35.0531,7.68159e-16,0,1
+60,100,analog2_naive,9.76886,8.69427,115232,182,52.3319,2.83486e-16,4.07452e-14,1
+60,100,tlc_fast,0.314792,0.27223,58096,5,52.3319,2.70359e-15,0,1
+80,100,analog2_naive,25.213,24.6509,204832,242,53.3308,3.2905e-16,1.79856e-14,1
+80,100,tlc_fast,0.907265,0.804182,103056,5,53.3308,1.13652e-15,0,1
+100,100,analog2_naive,58.2189,55.3601,320032,302,64.9196,1.87368e-16,1.73053e-14,1
+100,100,tlc_fast,1.25294,1.23307,160816,5,64.9196,1.06297e-15,0,1
+120,100,analog2_naive,125.754,122.141,460832,362,63.2007,4.38397e-16,7.37175e-14,1
+120,100,tlc_fast,1.95858,1.90201,231376,5,63.2007,3.47391e-15,0,1
+150,100,analog2_naive,358.395,348.812,720032,452,65.5245,1.68165e-16,5.27579e-14,1
+150,100,tlc_fast,4.33274,4.14617,361216,5,65.5245,2.2175e-15,0,1
+160,100,analog2_naive,198.51,197.516,819232,482,inf,inf,1,0
+160,100,tlc_fast,5.2143,4.89198,410896,5,87.7216,1.02547e-14,0,1
+200,100,analog2_naive,564.764,564.764,1280032,602,inf,inf,1,0
+200,100,tlc_fast,10.0746,9.86951,641616,5,85.3114,2.01436e-14,0,1
+300,100,analog2_naive,2742.78,2742.78,2880032,902,inf,inf,1,0
+300,100,tlc_fast,34.6394,34.0149,1442416,5,82.12,5.15761e-15,0,1
+== 6. benchmark: full pipeline on random problems (m = 5 criteria)
+impl,problem,reps,total_ms,us_per_call
+tlc,random_n5_m5_v9_s5,50,0.25454,5.0908
+tlc_naive,random_n5_m5_v9_s5,10,0.096162,9.6162
+analog1,random_n5_m5_v9_s5,10,1.03549,103.549
+tlc,random_n10_m5_v9_s10,50,1.11631,22.3261
+tlc_naive,random_n10_m5_v9_s10,10,0.568001,56.8001
+analog1,random_n10_m5_v9_s10,10,1.60062,160.062
+tlc,random_n20_m5_v9_s20,50,18.1636,363.273
+tlc_naive,random_n20_m5_v9_s20,10,10.8346,1083.46
+analog1,random_n20_m5_v9_s20,10,4.23373,423.373
+tlc,random_n40_m5_v9_s40,50,112.976,2259.53
+tlc_naive,random_n40_m5_v9_s40,10,123.135,12313.5
+analog1,random_n40_m5_v9_s40,10,41.0132,4101.32
+tlc,random_n80_m5_v9_s80,50,2182.15,43643
+tlc_naive,random_n80_m5_v9_s80,10,1102.03,110203
+analog1,random_n80_m5_v9_s80,10,560.694,56069.4
+-- cache on/off (M1), CSV: impl,problem,reps,total_ms,us_per_call
+-- analog 2: exact arithmetic timing per matrix (CSV: impl,matrix,n,reps,ms_StructA,ms_StructB)
+impl,matrix,n,reps,ms_A,ms_B
+analog2,random_n5_m5_v9_s5:C,5,3,0.473161,0.457992
+analog2,random_n5_m5_v9_s5:A1,5,3,0.466292,0.323204
+analog2,random_n5_m5_v9_s5:A2,5,3,0.464788,0.37067
+analog2,random_n5_m5_v9_s5:A3,5,3,0.469964,0.516235
+analog2,random_n5_m5_v9_s5:A4,5,3,0.502696,0.548225
+analog2,random_n5_m5_v9_s5:A5,5,3,0.47205,0.453726
+analog2,random_n10_m5_v9_s10:C,5,3,0.533712,0.386793
+analog2,random_n10_m5_v9_s10:A1,10,3,13.3892,10.5838
+analog2,random_n10_m5_v9_s10:A2,10,3,19.4822,9.93858
+analog2,random_n10_m5_v9_s10:A3,10,3,16.0146,13.9066
+analog2,random_n10_m5_v9_s10:A4,10,3,17.2705,12.8994
+analog2,random_n10_m5_v9_s10:A5,10,3,15.9571,13.2138
+analog2,random_n20_m5_v9_s20:C,5,3,0.455441,0.319171
+analog2,random_n20_m5_v9_s20:A1,20,3,314.256,183.378
+analog2,random_n20_m5_v9_s20:A2,20,3,326.666,200.214
+analog2,random_n20_m5_v9_s20:A3,20,3,261.148,195.085
+analog2,random_n20_m5_v9_s20:A4,20,3,325.147,183.241
+analog2,random_n20_m5_v9_s20:A5,20,3,367.08,201.682
+-- analog 2: original benchmark mode (random n x n, m = 100), up to n = 40
+"n" "m" "A" "B"
+10 100 36.8976 20.4554
+15 100 302.25 121.27
+20 100 1022.31 449.108
+25 100 2489.89 1100.76
+30 100 5082.9 2236.32
+35 100 9007.71 4294.1
+40 100 18585.6 8135.71
+== 7. line profile (callgrind)
+368,875,788 (79.53%)  src/tropical.cpp:tlc::mul(tlc::Matrix const&, tlc::Matrix const&) [/mnt/c/Users/Полина/мпр/tlc/build-prof/bench_kernels]
+  4,135,412 ( 0.89%)  src/tropical.cpp:tlc::spectral_radius(tlc::Matrix const&) [/mnt/c/Users/Полина/мпр/tlc/build-prof/bench_kernels]
+  3,508,416 ( 0.76%)  src/tropical.cpp:tlc::kleene_star(tlc::Matrix const&) [/mnt/c/Users/Полина/мпр/tlc/build-prof/bench_kernels]
+== 8. plots
+saved /mnt/c/Users/Полина/мпр/tlc/results/kernels.png
+saved /mnt/c/Users/Полина/мпр/tlc/results/pipeline.png
+saved /mnt/c/Users/Полина/мпр/tlc/results/analog2.png
+done -> /mnt/c/Users/Полина/мпр/tlc/results

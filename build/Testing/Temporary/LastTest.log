@@ -1,0 +1,111 @@
+Start testing: Nov 12 20:17 MSK
+----------------------------------------------------------
+1/5 Testing: unit
+1/5 Test: unit
+Command: "/mnt/c/Users/Полина/мпр/tlc/build/tlc_tests" "/mnt/c/Users/Полина/мпр/tlc/data"
+Directory: /mnt/c/Users/Полина/мпр/tlc/build
+"unit" start time: Nov 12 20:17 MSK
+Output:
+----------------------------------------------------------
+[ OK ] parser
+[ OK ] primitives
+[ OK ] task1 (§4.1)
+[ OK ] task2 (§4.2)
+[ OK ] job (§5.1)
+[ OK ] city (§5.2)
+[ OK ] belton-gear (§6)
+[ OK ] fast == naive
+[ OK ] invalid input
+[ OK ] M2 school (arXiv 2026)
+[ OK ] M2 vs M1 on KIO tasks
+[ OK ] M3 IJAR §7 (bounds)
+[ OK ] M3 IJAR §8 vacation
+[ OK ] theta: Karp == Theorem 3
+[ OK ] Sheshukov VKR examples
+[ OK ] cache: same results, fewer stars
+16922 checks, 0 failed
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"unit" end time: Nov 12 20:17 MSK
+"unit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/5 Testing: fuzz_smoke
+2/5 Test: fuzz_smoke
+Command: "/mnt/c/Users/Полина/мпр/tlc/build/tlc_fuzz" "5000" "1"
+Directory: /mnt/c/Users/Полина/мпр/tlc/build
+"fuzz_smoke" start time: Nov 12 20:17 MSK
+Output:
+----------------------------------------------------------
+5000 iterations, 0 failures
+<end of output>
+Test time =   0.20 sec
+----------------------------------------------------------
+Test Passed.
+"fuzz_smoke" end time: Nov 12 20:17 MSK
+"fuzz_smoke" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/5 Testing: python_tlcpy
+3/5 Test: python_tlcpy
+Command: "/usr/bin/python3.10" "-m" "pytest" "-q" "-p" "no:cacheprovider" "python/tests"
+Directory: /mnt/c/Users/Полина/мпр/tlc
+"python_tlcpy" start time: Nov 12 20:17 MSK
+Output:
+----------------------------------------------------------
+........................................................................ [ 86%]
+...........                                                              [100%]
+83 passed in 4.75s
+<end of output>
+Test time =   5.50 sec
+----------------------------------------------------------
+Test Passed.
+"python_tlcpy" end time: Nov 12 20:17 MSK
+"python_tlcpy" time elapsed: 00:00:05
+----------------------------------------------------------
+
+4/5 Testing: python_publicpc
+4/5 Test: python_publicpc
+Command: "/usr/bin/python3.10" "-m" "pytest" "-q" "-p" "no:cacheprovider" "analogs/publicPC/tests" "-k" "not T5"
+Directory: /mnt/c/Users/Полина/мпр/tlc
+"python_publicpc" start time: Nov 12 20:17 MSK
+Output:
+----------------------------------------------------------
+........................................................................ [ 90%]
+........                                                                 [100%]
+80 passed, 512 deselected in 7.27s
+<end of output>
+Test time =   8.34 sec
+----------------------------------------------------------
+Test Passed.
+"python_publicpc" end time: Nov 12 20:17 MSK
+"python_publicpc" time elapsed: 00:00:08
+----------------------------------------------------------
+
+5/5 Testing: control_examples
+5/5 Test: control_examples
+Command: "/usr/bin/python3.10" "scripts/check_control.py" "--tlc" "/mnt/c/Users/Полина/мпр/tlc/build/tlc"
+Directory: /mnt/c/Users/Полина/мпр/tlc
+"control_examples" start time: Nov 12 20:17 MSK
+Output:
+----------------------------------------------------------
+tlc (C++)                        OK:61
+tlcpy (Python)                   OK:61
+Глушков (перенос, испр.)         OK:18  ⊂:5
+Глушков (перенос, ориг.)         OK:14  НЕТ:2  ⊂:7
+Шешуков (перенос)                OK:22  ⊂:7
+publicPC (испр.)                 OK:6  ⊂:7
+publicPC (ориг.)                 OK:6  ⊂:7
+Глушков C++ (прогон, v2)         OK:8  ⊂:3
+Ткаченко C++ (прогон, ядра)      OK:4
+<end of output>
+Test time =  50.20 sec
+----------------------------------------------------------
+Test Passed.
+"control_examples" end time: Nov 12 20:18 MSK
+"control_examples" time elapsed: 00:00:50
+----------------------------------------------------------
+
+End testing: Nov 12 20:18 MSK
